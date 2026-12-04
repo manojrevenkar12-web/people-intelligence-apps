@@ -1,0 +1,49 @@
+# The People products roadmap: candidates, what each would need to build or buy, and where its value comes from.
+# Value is computed from the held-out results (hours and issue-days), not typed in. Vendor prices are assumptions for
+# a category of tool, not quotes; replace them with real quotes before deciding.
+
+effort_week_eur: 6000            # one builder-week, loaded
+horizon_years: 3
+products:
+  - id: integrity_sync
+    name: Nightly sync and integrity inbox (HiBob, Ashby, Peakon, FP&A)
+    reach_per_quarter: 520         # everyone whose record can be wrong
+    value_from: [integrity_eur, integrity_hours]
+    confidence: 0.8
+    build: {weeks: 6, run_eur_per_year: 3000}
+    buy: {category: "HR data integration platform", eur_per_year: 30000, weeks: 3}
+  - id: onboarding_prefill
+    name: Onboarding prefill from accepted offers
+    reach_per_quarter: 40
+    value_from: [entry_hours]
+    confidence: 0.9
+    build: {weeks: 2, run_eur_per_year: 500}
+    buy: {category: "native ATS-to-HRIS integration (often included in the ATS plan)", eur_per_year: 0, weeks: 1}
+  - id: workforce_plan
+    name: Workforce plan with funnel forecast, reconciled with FP&A
+    reach_per_quarter: 60          # leaders, People Partners, FP&A
+    value_from: [report_hours]
+    confidence: 0.7
+    build: {weeks: 5, run_eur_per_year: 2000}
+    buy: {category: "workforce planning SaaS", eur_per_year: 35000, weeks: 4}
+  - id: review_assistant
+    name: AI review-evidence assistant for calibration
+    reach_per_quarter: 250         # people reviewed per cycle, two cycles a year
+    value_from: [calibration_hours]
+    confidence: 0.6
+    build: {weeks: 4, run_eur_per_year: 4000}
+    buy: {category: "performance suite calibration add-on", eur_per_year: 20000, weeks: 3}
+  - id: org_design
+    name: Org design what-ifs for post-acquisition integration
+    reach_per_quarter: 15
+    value_from: []
+    confidence: 0.5
+    build: {weeks: 3, run_eur_per_year: 500}
+    buy: {category: "org design SaaS", eur_per_year: 25000, weeks: 2}
+  - id: builder_kit
+    name: Builder kit (manifest checks and n8n skeletons for People builders)
+    reach_per_quarter: 30
+    value_from: []
+    confidence: 0.6
+    build: {weeks: 3, run_eur_per_year: 1000}
+    buy: {category: "none fits: the rules are company-specific", eur_per_year: null, weeks: null}

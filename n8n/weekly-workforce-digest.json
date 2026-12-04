@@ -1,0 +1,135 @@
+{
+  "name": "Workforce plan: weekly digest for FP&A",
+  "nodes": [
+    {
+      "name": "Mondays 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Funnel forecast",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.PIA_API}}/workforce/forecast?method=funnel"
+      }
+    },
+    {
+      "name": "Plan forecast",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.PIA_API}}/workforce/forecast?method=plan"
+      }
+    },
+    {
+      "name": "Gaps over one head",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const f = $('Funnel forecast').first().json.departments; const p = $input.first().json.departments;\nconst rows = Object.keys(p).filter(d => Math.abs((f[d] || 0) - p[d]) >= 1).map(d => `${d}: plan ${p[d]}, likely ${f[d] ?? 0}`);\nreturn [{ json: { text: rows.join('\\n') || 'All teams on plan.' } }];"
+      }
+    },
+    {
+      "name": "Post to #fpa-people",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        300
+      ],
+      "parameters": {
+        "operation": "post",
+        "channel": "#fpa-people",
+        "text": "=Quarter-end headcount, plan vs likely:\n{{$json.text}}"
+      }
+    }
+  ],
+  "connections": {
+    "Mondays 08:00": {
+      "main": [
+        [
+          {
+            "node": "Funnel forecast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funnel forecast": {
+      "main": [
+        [
+          {
+            "node": "Plan forecast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan forecast": {
+      "main": [
+        [
+          {
+            "node": "Gaps over one head",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gaps over one head": {
+      "main": [
+        [
+          {
+            "node": "Post to #fpa-people",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "tags": [
+    {
+      "name": "workforce"
+    },
+    {
+      "name": "fpa"
+    }
+  ],
+  "active": false
+}

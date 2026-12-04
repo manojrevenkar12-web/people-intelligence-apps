@@ -1,0 +1,28 @@
+# Settings of the People apps themselves. Changing this file after the held-out run fails CI.
+
+go_live: "2026-01-01"          # the apps start syncing on this day; earlier defects are the backlog they find first
+sync: nightly
+fix_days_mean: 2               # an issue with an owner and a suggested fix is fixed faster than one found in a spreadsheet
+
+workforce:
+  snapshot_days: [1, 15]       # days of the month the sync keeps a pipeline snapshot to learn conversion from
+  prior_strength: 4
+
+calibration:
+  flag_gap: 1.5                # rating vs evidence gap (points) that sends a review to the committee: about 1 review in 8
+  shrink: 2.0                  # pseudo-reviews pulling a manager's estimated leniency toward zero
+  reader: offline              # offline | claude
+
+# Assumed costs, used only to turn measured hours and issue-days into euros for the roadmap and the build-vs-buy.
+money:
+  people_ops_hour_eur: 55
+  issue_day_eur:
+    hire_not_in_hris: 180        # a starter without payroll, laptop or accounts
+    start_date_mismatch: 60      # payroll proration fixed by hand
+    leaver_still_active: 220     # pay and system access after the last day
+    manager_not_reassigned: 25   # approvals and reviews routed to nobody
+    duplicate_after_transfer: 90 # two contracts, two payrolls
+    orphan_requisition: 40       # a budgeted hire not started
+    unbudgeted_job: 30           # hiring against no budget
+    stale_survey_mapping: 10     # survey results attributed to the wrong team
+    wrong_manager_assigned: 25

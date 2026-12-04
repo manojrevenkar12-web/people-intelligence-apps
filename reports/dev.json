@@ -1,0 +1,668 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "designs": [
+  "status_quo",
+  "apps_rules",
+  "apps_ai"
+ ],
+ "labels": {
+  "status_quo": "Status quo (spreadsheets, payroll checks, quarterly audit)",
+  "apps_rules": "People apps, rules only",
+  "apps_ai": "People apps with the AI review assistant"
+ },
+ "summary": {
+  "status_quo": {
+   "label": "Status quo (spreadsheets, payroll checks, quarterly audit)",
+   "issue_days": 3333.4,
+   "issue_eur": 149290.0,
+   "defects": 72.0,
+   "open_at_year_end": 9.2,
+   "days_per_defect": 46.362500883008885,
+   "false_alarms": 0.0,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 1.6,
+     "issue_days": 78.6,
+     "caught_by_check": 1.6
+    },
+    "hire_not_in_hris": {
+     "defects": 3.8,
+     "issue_days": 133.6,
+     "caught_by_check": 3.8
+    },
+    "leaver_still_active": {
+     "defects": 3.6,
+     "issue_days": 116.4,
+     "caught_by_check": 3.0
+    },
+    "manager_not_reassigned": {
+     "defects": 15.4,
+     "issue_days": 334.8,
+     "caught_by_check": 14.4
+    },
+    "orphan_requisition": {
+     "defects": 5.2,
+     "issue_days": 231.8,
+     "caught_by_check": 5.2
+    },
+    "stale_survey_mapping": {
+     "defects": 11.2,
+     "issue_days": 403.6,
+     "caught_by_check": 11.2
+    },
+    "start_date_mismatch": {
+     "defects": 11.4,
+     "issue_days": 337.4,
+     "caught_by_check": 11.4
+    },
+    "unbudgeted_job": {
+     "defects": 17.6,
+     "issue_days": 1641.6,
+     "caught_by_check": 14.4
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.2,
+     "issue_days": 55.6,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.5511013881627917,
+   "workforce_entity_error": 3.625,
+   "workforce_group_error": 11.6,
+   "calibration_spearman": 0.722458531908947,
+   "promotion_precision": 0.5876195553027042,
+   "ratings_changed": 0.0,
+   "committee_cases": 0.0,
+   "reviews": 941.8,
+   "hours": 521.58
+  },
+  "apps_rules": {
+   "label": "People apps, rules only",
+   "issue_days": 389.8,
+   "issue_eur": 18144.0,
+   "defects": 72.2,
+   "open_at_year_end": 0.4,
+   "days_per_defect": 5.650690789387811,
+   "false_alarms": 25.8,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 1.6,
+     "issue_days": 2.4,
+     "caught_by_check": 1.6
+    },
+    "hire_not_in_hris": {
+     "defects": 4.0,
+     "issue_days": 11.8,
+     "caught_by_check": 4.0
+    },
+    "leaver_still_active": {
+     "defects": 3.4,
+     "issue_days": 25.6,
+     "caught_by_check": 2.8
+    },
+    "manager_not_reassigned": {
+     "defects": 15.4,
+     "issue_days": 41.8,
+     "caught_by_check": 14.4
+    },
+    "orphan_requisition": {
+     "defects": 5.2,
+     "issue_days": 10.8,
+     "caught_by_check": 5.2
+    },
+    "stale_survey_mapping": {
+     "defects": 11.2,
+     "issue_days": 28.2,
+     "caught_by_check": 11.2
+    },
+    "start_date_mismatch": {
+     "defects": 10.8,
+     "issue_days": 20.6,
+     "caught_by_check": 10.8
+    },
+    "unbudgeted_job": {
+     "defects": 18.4,
+     "issue_days": 192.4,
+     "caught_by_check": 14.4
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.2,
+     "issue_days": 56.2,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.3961003922822017,
+   "workforce_entity_error": 2.7253029343622486,
+   "workforce_group_error": 10.085569735425873,
+   "calibration_spearman": 0.7427967800899525,
+   "promotion_precision": 0.5961885369337386,
+   "ratings_changed": 442.4,
+   "committee_cases": 0.0,
+   "reviews": 941.8,
+   "hours": 91.56666666666666
+  },
+  "apps_ai": {
+   "label": "People apps with the AI review assistant",
+   "issue_days": 389.8,
+   "issue_eur": 18144.0,
+   "defects": 72.2,
+   "open_at_year_end": 0.4,
+   "days_per_defect": 5.650690789387811,
+   "false_alarms": 25.8,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 1.6,
+     "issue_days": 2.4,
+     "caught_by_check": 1.6
+    },
+    "hire_not_in_hris": {
+     "defects": 4.0,
+     "issue_days": 11.8,
+     "caught_by_check": 4.0
+    },
+    "leaver_still_active": {
+     "defects": 3.4,
+     "issue_days": 25.6,
+     "caught_by_check": 2.8
+    },
+    "manager_not_reassigned": {
+     "defects": 15.4,
+     "issue_days": 41.8,
+     "caught_by_check": 14.4
+    },
+    "orphan_requisition": {
+     "defects": 5.2,
+     "issue_days": 10.8,
+     "caught_by_check": 5.2
+    },
+    "stale_survey_mapping": {
+     "defects": 11.2,
+     "issue_days": 28.2,
+     "caught_by_check": 11.2
+    },
+    "start_date_mismatch": {
+     "defects": 10.8,
+     "issue_days": 20.6,
+     "caught_by_check": 10.8
+    },
+    "unbudgeted_job": {
+     "defects": 18.4,
+     "issue_days": 192.4,
+     "caught_by_check": 14.4
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.2,
+     "issue_days": 56.2,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.3961003922822017,
+   "workforce_entity_error": 2.7253029343622486,
+   "workforce_group_error": 10.085569735425873,
+   "calibration_spearman": 0.8262387014317619,
+   "promotion_precision": 0.6871261683581812,
+   "ratings_changed": 297.8,
+   "committee_cases": 126.0,
+   "reviews": 941.8,
+   "hours": 116.76666666666668
+  }
+ },
+ "checks": {
+  "precision": 0.7760167441318779,
+  "recall": 0.9553194464357014,
+  "flags": 115.2,
+  "false_flags": 25.8,
+  "benign_flagged": 11.6
+ },
+ "reader_accuracy": 0.7395453650955248,
+ "org": {
+  "before": {
+   "people": 518.0,
+   "managers": 88.0,
+   "span_median": 5.0,
+   "span_mean": 5.594475901584092,
+   "managers_with_1_or_2": 25.4,
+   "managers_over_10": 8.0,
+   "layers_max": 4.0,
+   "layers_median": 3.6,
+   "top_level_roots": 26.2
+  },
+  "after": {
+   "people": 518.0,
+   "managers": 67.4,
+   "span_median": 6.3,
+   "span_mean": 7.458695912523472,
+   "managers_with_1_or_2": 7.4,
+   "managers_over_10": 11.0,
+   "layers_max": 5.0,
+   "layers_median": 3.8,
+   "top_level_roots": 16.2
+  }
+ },
+ "world": {
+  "people_end": 512.6,
+  "hires": 127.6,
+  "leavers": 68.6
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "status_quo": {
+    "issue_days": 2873.0,
+    "hours": 508.31666666666666,
+    "team_mae": 0.5164473684210527,
+    "spearman": 0.6963149474263384
+   },
+   "apps_rules": {
+    "issue_days": 535.0,
+    "hours": 87.23333333333333,
+    "team_mae": 0.36499893709096354,
+    "spearman": 0.7207631610919432
+   },
+   "apps_ai": {
+    "issue_days": 535.0,
+    "hours": 113.63333333333334,
+    "team_mae": 0.36499893709096354,
+    "spearman": 0.8053932105632596
+   }
+  },
+  {
+   "seed": 2,
+   "status_quo": {
+    "issue_days": 3232.0,
+    "hours": 517.2333333333333,
+    "team_mae": 0.5743243243243243,
+    "spearman": 0.7701675827634884
+   },
+   "apps_rules": {
+    "issue_days": 350.0,
+    "hours": 89.53333333333333,
+    "team_mae": 0.42476285844561357,
+    "spearman": 0.7334829620591672
+   },
+   "apps_ai": {
+    "issue_days": 350.0,
+    "hours": 112.73333333333333,
+    "team_mae": 0.42476285844561357,
+    "spearman": 0.8386391204496436
+   }
+  },
+  {
+   "seed": 3,
+   "status_quo": {
+    "issue_days": 4327.0,
+    "hours": 526.5333333333333,
+    "team_mae": 0.5480769230769231,
+    "spearman": 0.7050668751050426
+   },
+   "apps_rules": {
+    "issue_days": 359.0,
+    "hours": 93.66666666666667,
+    "team_mae": 0.3746149011128352,
+    "spearman": 0.7598940321276997
+   },
+   "apps_ai": {
+    "issue_days": 359.0,
+    "hours": 115.26666666666667,
+    "team_mae": 0.3746149011128352,
+    "spearman": 0.8307777612150917
+   }
+  },
+  {
+   "seed": 4,
+   "status_quo": {
+    "issue_days": 2226.0,
+    "hours": 527.5333333333333,
+    "team_mae": 0.5641891891891893,
+    "spearman": 0.7057268446125606
+   },
+   "apps_rules": {
+    "issue_days": 283.0,
+    "hours": 92.96666666666667,
+    "team_mae": 0.4014159200386177,
+    "spearman": 0.7568626043659838
+   },
+   "apps_ai": {
+    "issue_days": 283.0,
+    "hours": 118.36666666666666,
+    "team_mae": 0.4014159200386177,
+    "spearman": 0.8250581112174635
+   }
+  },
+  {
+   "seed": 5,
+   "status_quo": {
+    "issue_days": 4009.0,
+    "hours": 528.2833333333333,
+    "team_mae": 0.5524691358024691,
+    "spearman": 0.7350164096373055
+   },
+   "apps_rules": {
+    "issue_days": 422.0,
+    "hours": 94.43333333333334,
+    "team_mae": 0.41470934472297827,
+    "spearman": 0.7429811408049691
+   },
+   "apps_ai": {
+    "issue_days": 422.0,
+    "hours": 123.83333333333333,
+    "team_mae": 0.41470934472297827,
+    "spearman": 0.8313253037133517
+   }
+  }
+ ],
+ "quarters": {
+  "status_quo": [
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.5,
+     "entity_abs_error": 1.0,
+     "group_error": 4.0,
+     "group_truth": 469
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.5131578947368421,
+     "entity_abs_error": 6.25,
+     "group_error": 17.0,
+     "group_truth": 476
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.5394736842105263,
+     "entity_abs_error": 4.75,
+     "group_error": 13.0,
+     "group_truth": 494
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5131578947368421,
+     "entity_abs_error": 4.75,
+     "group_error": 11.0,
+     "group_truth": 511
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.527027027027027,
+     "entity_abs_error": 2.25,
+     "group_error": 9.0,
+     "group_truth": 470
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.6216216216216216,
+     "entity_abs_error": 5.0,
+     "group_error": 20.0,
+     "group_truth": 478
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.5945945945945946,
+     "entity_abs_error": 4.0,
+     "group_error": 16.0,
+     "group_truth": 495
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5540540540540541,
+     "entity_abs_error": 2.75,
+     "group_error": 11.0,
+     "group_truth": 507
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.5384615384615384,
+     "entity_abs_error": 5.0,
+     "group_error": 20.0,
+     "group_truth": 455
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.5256410256410257,
+     "entity_abs_error": 4.25,
+     "group_error": 13.0,
+     "group_truth": 467
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.5641025641025641,
+     "entity_abs_error": 4.0,
+     "group_error": 10.0,
+     "group_truth": 485
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5641025641025641,
+     "entity_abs_error": 3.0,
+     "group_error": 10.0,
+     "group_truth": 501
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.5,
+     "entity_abs_error": 1.75,
+     "group_error": -5.0,
+     "group_truth": 483
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.581081081081081,
+     "entity_abs_error": 4.25,
+     "group_error": 11.0,
+     "group_truth": 494
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.5135135135135135,
+     "entity_abs_error": 4.5,
+     "group_error": 12.0,
+     "group_truth": 508
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.6621621621621622,
+     "entity_abs_error": 3.25,
+     "group_error": 7.0,
+     "group_truth": 522
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.6790123456790124,
+     "entity_abs_error": 3.75,
+     "group_error": 13.0,
+     "group_truth": 471
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.5185185185185185,
+     "entity_abs_error": 2.5,
+     "group_error": 10.0,
+     "group_truth": 489
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.4567901234567901,
+     "entity_abs_error": 3.25,
+     "group_error": -11.0,
+     "group_truth": 516
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5555555555555556,
+     "entity_abs_error": 2.25,
+     "group_error": 9.0,
+     "group_truth": 522
+    }
+   ]
+  ],
+  "apps_ai": [
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.3608625393781145,
+     "entity_abs_error": 3.258544769592599,
+     "group_error": -13.034179078370414,
+     "group_truth": 469
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.35609290621906026,
+     "entity_abs_error": 0.7079912543569193,
+     "group_error": -2.7117556025808085,
+     "group_truth": 476
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.4100545007794053,
+     "entity_abs_error": 2.356343115567978,
+     "group_error": -9.425372462271923,
+     "group_truth": 494
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.3329858019872742,
+     "entity_abs_error": 1.578657142611883,
+     "group_error": -6.314628570447553,
+     "group_truth": 511
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.3715195893203413,
+     "entity_abs_error": 1.8342693473992373,
+     "group_error": -4.761608690170647,
+     "group_truth": 470
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.45168726175396534,
+     "entity_abs_error": 1.832257491087212,
+     "group_error": -7.010693547288952,
+     "group_truth": 478
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.4028491459431495,
+     "entity_abs_error": 2.2644124953912605,
+     "group_error": -6.598653406677727,
+     "group_truth": 495
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.472995436764998,
+     "entity_abs_error": 2.128752605758315,
+     "group_error": -7.957051140516228,
+     "group_truth": 507
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.29851789801839734,
+     "entity_abs_error": 1.7096688335141526,
+     "group_error": -6.8386753340566315,
+     "group_truth": 455
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.37107285092312425,
+     "entity_abs_error": 3.0142624538953378,
+     "group_error": -8.945568434921427,
+     "group_truth": 467
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.40923906162075735,
+     "entity_abs_error": 3.8696172415773855,
+     "group_error": -15.47846896630955,
+     "group_truth": 485
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.4196297938890618,
+     "entity_abs_error": 4.165602925629257,
+     "group_error": -16.662411702517034,
+     "group_truth": 501
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.3577070781596329,
+     "entity_abs_error": 4.153369855874629,
+     "group_error": -16.613479423498518,
+     "group_truth": 483
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.39235437720171207,
+     "entity_abs_error": 3.081909188510057,
+     "group_error": -12.327636754040213,
+     "group_truth": 494
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.40339561675323216,
+     "entity_abs_error": 3.184531985943103,
+     "group_error": -12.738127943772383,
+     "group_truth": 508
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.45220660803989354,
+     "entity_abs_error": 3.2234237393941036,
+     "group_error": -6.562361030202737,
+     "group_truth": 522
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.373283346105136,
+     "entity_abs_error": 2.4129801932082833,
+     "group_error": -9.374421276291514,
+     "group_truth": 471
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.35635152515708324,
+     "entity_abs_error": 2.980020028016483,
+     "group_error": -11.920080112065932,
+     "group_truth": 489
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.3699363046161872,
+     "entity_abs_error": 3.555821711897785,
+     "group_error": -13.661732000441248,
+     "group_truth": 516
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5592662030135065,
+     "entity_abs_error": 3.1936223080189965,
+     "group_error": -12.774489232076007,
+     "group_truth": 522
+    }
+   ]
+  ]
+ },
+ "set": "dev",
+ "run_at": "2026-12-04T19:05:24+00:00"
+}

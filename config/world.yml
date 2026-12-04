@@ -1,0 +1,69 @@
+# The simulated group the People apps run against. A Taxfix-shaped group: one large German entity and three acquired
+# companies with their own HR habits. Every number that shapes the world is here.
+
+start: "2025-01-01"          # one year of history the forecasts learn from
+year: 2026                   # the year every design is measured on
+entities:
+  - {id: core_de, name: "Core (Berlin, Madrid, Tallinn)", size: 300, locations: [Berlin, Berlin, Berlin, Madrid, Tallinn], growth: 0.16}
+  - {id: bot_de, name: "Acquired app (Stuttgart)", size: 36, locations: [Stuttgart], growth: 0.08}
+  - {id: scouts_uk, name: "Acquired accountancy (London)", size: 60, locations: [London], growth: 0.12}
+  - {id: bank_uk, name: "Acquired banking (London)", size: 26, locations: [London], growth: 0.20}
+functions:              # share of each entity's people, and the median days from job opening to accepted offer
+  Engineering: {share: 0.34, time_to_offer: 62}
+  Product: {share: 0.08, time_to_offer: 55}
+  Data: {share: 0.06, time_to_offer: 58}
+  Tax Operations: {share: 0.20, time_to_offer: 34}
+  Customer Service: {share: 0.12, time_to_offer: 26}
+  Marketing: {share: 0.08, time_to_offer: 44}
+  Finance: {share: 0.06, time_to_offer: 48}
+  People: {share: 0.06, time_to_offer: 46}
+team_size: [4, 9]            # people per team, drawn per team
+attrition_per_year: 0.13
+notice_days: {de: [30, 90], uk: [28, 56]}
+internal_transfer_per_year: 0.04
+contractor_share_of_hires: 0.06     # hired through Ashby, never belong in the HRIS as employees
+offer_decline: 0.15
+job_fails_to_hire_per_quarter: 0.12
+unbudgeted_job_per_team_quarter: 0.04
+reorg_day: "2026-06-15"      # the core entity splits and renames teams mid-year
+
+# How people records go wrong, per event (probabilities). Every one happens in real HR data.
+defects:
+  hire_not_in_hris: 0.04          # Ashby hire, start date passed, no HiBob record (no payroll, no laptop)
+  start_date_mismatch: 0.07       # HiBob start date differs from the accepted offer
+  agreed_start_change: 0.05       # a legitimate later start agreed in HiBob, Ashby not updated (not an error)
+  leaver_still_active: 0.05       # last day passed, still active in HiBob (pay, access)
+  manager_not_reassigned: 0.30    # reports still point to a manager who left
+  duplicate_after_transfer: 0.35  # a cross-entity transfer created a second active record
+  orphan_requisition: 0.06        # budgeted requisition with no job opened
+  stale_survey_mapping: 0.6       # after the reorg, engagement segments still use old team names
+  wrong_manager_assigned: 0.02    # wrong but active manager on a new hire: invisible to system checks
+
+# Status quo: how a defect is found without the apps (monthly payroll checks, a quarterly audit, people noticing).
+status_quo:
+  payroll_check_finds: {hire_not_in_hris: 0.6, start_date_mismatch: 0.5, leaver_still_active: 0.5, duplicate_after_transfer: 0.3}
+  quarterly_audit_finds: 0.6
+  noticed_by_people_mean_days: {manager_not_reassigned: 21, wrong_manager_assigned: 40, stale_survey_mapping: 75, orphan_requisition: 45}
+  fix_days_mean: 4
+
+# Minutes of People Ops / FP&A work per event, with and without the apps.
+work_minutes:
+  hris_entry_per_hire: {manual: 45, apps: 8}
+  hris_exit_per_leaver: {manual: 20, apps: 6}
+  monthly_reconciliation: {manual: 600, apps: 0}
+  quarterly_audit: {manual: 960, apps: 120}
+  per_issue_handled: {manual: 25, apps: 10}
+  workforce_report_monthly: {manual: 480, apps: 60}
+  calibration_per_person: {manual: 6, apps: 2}
+  calibration_flagged_case: {manual: 0, apps: 12}
+
+# Performance reviews: managers rate on a 1-5 scale from true performance, their own leniency and noise.
+reviews:
+  days: ["2026-06-30", "2026-12-15"]
+  manager_leniency_sd: 0.55
+  rating_noise_sd: 0.45
+  evidence_items: [3, 7]           # concrete statements per review note
+  promotion_top_share: 0.2         # the top 20% by true performance should be promotion-ready
+
+dev_seeds: [1, 2, 3, 4, 5]
+heldout_seeds: [101, 102, 103]

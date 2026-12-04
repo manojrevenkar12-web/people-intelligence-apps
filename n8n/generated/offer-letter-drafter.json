@@ -1,0 +1,172 @@
+{
+  "name": "Offer letter drafter",
+  "nodes": [
+    {
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "path": "ashby-offer-accepted",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Read ashby",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/ashby",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Read hibob",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/hibob",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Read google_docs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/google_docs",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Model via AI gateway",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.AI_GATEWAY}}/v1/messages",
+        "method": "POST"
+      }
+    },
+    {
+      "name": "Human review: recruiter sends",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        300
+      ],
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "Approve: Offer letter drafter"
+      }
+    },
+    {
+      "name": "Write google_docs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/google_docs",
+        "method": "POST"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read ashby",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read ashby": {
+      "main": [
+        [
+          {
+            "node": "Read hibob",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read hibob": {
+      "main": [
+        [
+          {
+            "node": "Read google_docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read google_docs": {
+      "main": [
+        [
+          {
+            "node": "Model via AI gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model via AI gateway": {
+      "main": [
+        [
+          {
+            "node": "Human review: recruiter sends",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human review: recruiter sends": {
+      "main": [
+        [
+          {
+            "node": "Write google_docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "builder-kit"
+    }
+  ]
+}

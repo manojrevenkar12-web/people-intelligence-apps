@@ -1,0 +1,105 @@
+{
+  "name": "Exit interview summariser",
+  "nodes": [
+    {
+      "name": "Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Read notion",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/notion",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Model via AI gateway",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.AI_GATEWAY}}/v1/messages",
+        "method": "POST"
+      }
+    },
+    {
+      "name": "Write notion",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/notion",
+        "method": "POST"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read notion": {
+      "main": [
+        [
+          {
+            "node": "Model via AI gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model via AI gateway": {
+      "main": [
+        [
+          {
+            "node": "Write notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "builder-kit"
+    }
+  ]
+}

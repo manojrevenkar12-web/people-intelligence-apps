@@ -1,0 +1,97 @@
+{
+  "name": "Review evidence assistant",
+  "nodes": [
+    {
+      "name": "Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Read hibob",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/hibob",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Model via AI gateway",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.AI_GATEWAY}}/v1/messages",
+        "method": "POST"
+      }
+    },
+    {
+      "name": "Human review: calibration committee",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "Approve: Review evidence assistant"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read hibob",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read hibob": {
+      "main": [
+        [
+          {
+            "node": "Model via AI gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model via AI gateway": {
+      "main": [
+        [
+          {
+            "node": "Human review: calibration committee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "builder-kit"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+# Pre-registered after the dev run (seeds 1-5) and before the held-out run (seeds 101-103).
+# Each threshold sits below what dev showed, so held-out passes only if the effect is real, not tuned.
+# Dev values are noted beside each check.
+checks:
+  - id: issue_days_cut
+    owner: People Ops
+    claim: People apps cut days that people data is wrong by at least 70% against the status quo
+    metric: summary.apps_ai.issue_days
+    ratio_to: summary.status_quo.issue_days
+    op: lt
+    value: 0.30            # dev 0.117
+  - id: checks_recall
+    owner: People Analytics
+    claim: The eight checks catch at least 85% of the errors they are built for
+    metric: checks.recall
+    op: ge
+    value: 0.85            # dev 0.955
+  - id: checks_precision
+    owner: People Ops
+    claim: At least 60% of flags are real errors, so the inbox stays worth reading
+    metric: checks.precision
+    op: ge
+    value: 0.60            # dev 0.776
+  - id: forecast_beats_plan
+    owner: Workforce Planning
+    claim: The funnel forecast misses quarter-end headcount per team by less than the FP&A plan does
+    metric: summary.apps_ai.workforce_team_mae
+    compare: summary.status_quo.workforce_team_mae
+    op: lt                 # dev 0.40 vs 0.55
+  - id: evidence_beats_zscore
+    owner: People Partners
+    claim: Calibrating on review evidence agrees with true performance better than rescaling ratings
+    metric: summary.apps_ai.calibration_spearman
+    compare: summary.apps_rules.calibration_spearman
+    op: gt                 # dev 0.826 vs 0.743
+  - id: evidence_beats_raw
+    owner: People Partners
+    claim: Calibrating on review evidence agrees with true performance better than raw ratings
+    metric: summary.apps_ai.calibration_spearman
+    compare: summary.status_quo.calibration_spearman
+    op: gt                 # dev 0.826 vs 0.722
+  - id: promotion_precision
+    owner: People Partners
+    claim: More of the people put forward for promotion are truly in the top fifth
+    metric: summary.apps_ai.promotion_precision
+    compare: summary.status_quo.promotion_precision
+    op: gt                 # dev 0.687 vs 0.588
+  - id: hours_cut
+    owner: Director People Strategy & Insights
+    claim: People Ops and FP&A spend less than 40% of today's hours on reconciling, re-keying and reporting
+    metric: summary.apps_ai.hours
+    ratio_to: summary.status_quo.hours
+    op: lt
+    value: 0.40            # dev 0.224
+  - id: committee_load
+    owner: People Partners
+    claim: The committee sees fewer than one review in five, so it can actually read the reasons
+    metric: summary.apps_ai.committee_cases
+    ratio_to: summary.apps_ai.reviews
+    op: lt
+    value: 0.20            # dev 0.134

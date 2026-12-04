@@ -1,0 +1,121 @@
+{
+  "name": "Salary benchmark lookup",
+  "nodes": [
+    {
+      "name": "Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Read hibob",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/hibob",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Read slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/slack",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Model via AI gateway",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.AI_GATEWAY}}/v1/messages",
+        "method": "POST"
+      }
+    },
+    {
+      "name": "Write slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        300
+      ],
+      "parameters": {
+        "url": "={{$env.PIA_API}}/connectors/slack",
+        "method": "POST"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read hibob",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read hibob": {
+      "main": [
+        [
+          {
+            "node": "Read slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read slack": {
+      "main": [
+        [
+          {
+            "node": "Model via AI gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model via AI gateway": {
+      "main": [
+        [
+          {
+            "node": "Write slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "builder-kit"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "name": "People data: nightly sync and integrity inbox",
+  "nodes": [
+    {
+      "name": "Every night 02:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 2 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sync HiBob, Ashby, Peakon, FP&A",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PIA_API}}/sync/run",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "name": "New issues?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.issues.new}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Open issues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.PIA_API}}/integrity/issues"
+      }
+    },
+    {
+      "name": "Group by owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const by = {};\nfor (const i of $input.all().map(x => x.json)) { by[i.owner] = (by[i.owner] || 0) + 1; }\nreturn [{ json: { text: Object.entries(by).map(([o, c]) => `${o}: ${c}`).join('\\n') } }];"
+      }
+    },
+    {
+      "name": "Post to #people-data",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1300,
+        300
+      ],
+      "parameters": {
+        "operation": "post",
+        "channel": "#people-data",
+        "text": "=New people-data issues after tonight's sync:\n{{$json.text}}"
+      }
+    }
+  ],
+  "connections": {
+    "Every night 02:00": {
+      "main": [
+        [
+          {
+            "node": "Sync HiBob, Ashby, Peakon, FP&A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync HiBob, Ashby, Peakon, FP&A": {
+      "main": [
+        [
+          {
+            "node": "New issues?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New issues?": {
+      "main": [
+        [
+          {
+            "node": "Open issues",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Open issues": {
+      "main": [
+        [
+          {
+            "node": "Group by owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group by owner": {
+      "main": [
+        [
+          {
+            "node": "Post to #people-data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "tags": [
+    {
+      "name": "people-data"
+    },
+    {
+      "name": "integrity"
+    }
+  ],
+  "active": false
+}

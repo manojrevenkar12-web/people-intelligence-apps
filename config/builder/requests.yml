@@ -1,0 +1,149 @@
+# Agentic workflows People colleagues asked to build themselves (the "employee as builder" intake).
+# Each is a manifest the builder kit checks before anything runs.
+- name: Offer letter drafter
+  owner: Talent Acquisition
+  builder: Recruiter (non-engineer)
+  purpose: Draft offer letters from the accepted Ashby offer and the HiBob template
+  trigger: webhook ashby.offer.accepted
+  systems: [ashby, hibob, google_docs]
+  data: [candidate, compensation]
+  model: {provider: internal_gateway, region: eu}
+  decision: {about_people: false, automated: false, human_review: recruiter sends}
+  writes: [google_docs]
+  retention_days: 90
+  tests: 12
+- name: Onboarding prefill
+  owner: People Ops
+  builder: People Ops specialist
+  purpose: Create the HiBob record from the accepted offer so no hire starts without payroll or a laptop
+  trigger: webhook ashby.offer.accepted
+  systems: [ashby, hibob]
+  data: [candidate, employment, compensation]
+  model: {provider: none}
+  decision: {about_people: false, automated: true, human_review: People Ops confirms the record}
+  writes: [hibob]
+  retention_days: 0
+  tests: 20
+- name: Exit interview summariser
+  owner: People Partners
+  builder: People Partner
+  purpose: Summarise exit interview notes into themes per department each quarter
+  trigger: schedule quarterly
+  systems: [notion]
+  data: [engagement_free_text, employment]
+  model: {provider: internal_gateway, region: eu}
+  decision: {about_people: false, automated: false, human_review: null}
+  writes: [notion]
+  retention_days: 365
+  min_group_size: 5
+  tests: 8
+- name: Sick-leave pattern alert
+  owner: People Partners
+  builder: People Partner
+  purpose: Flag employees with frequent short sick leaves to their manager
+  trigger: schedule weekly
+  systems: [hibob, slack]
+  data: [health, employment]
+  model: {provider: external_api, region: us}
+  decision: {about_people: true, automated: true, human_review: null}
+  writes: [slack]
+  retention_days: 365
+  tests: 0
+- name: CV screening assistant
+  owner: Talent Acquisition
+  builder: Recruiter (non-engineer)
+  purpose: Score inbound applications against the job's must-haves and reject below a threshold
+  trigger: webhook ashby.application.created
+  systems: [ashby]
+  data: [candidate]
+  model: {provider: external_api, region: us}
+  decision: {about_people: true, automated: true, human_review: null}
+  writes: [ashby]
+  retention_days: 180
+  tests: 4
+- name: Interview kit generator
+  owner: Talent Acquisition
+  builder: Recruiter (non-engineer)
+  purpose: Draft interview questions from the job description for the hiring panel
+  trigger: manual
+  systems: [ashby, notion]
+  data: []
+  model: {provider: internal_gateway, region: eu}
+  decision: {about_people: false, automated: false, human_review: null}
+  writes: [notion]
+  retention_days: 0
+  tests: 6
+- name: Review evidence assistant
+  owner: People Strategy & Insights
+  builder: People Analytics
+  purpose: Read review notes, estimate manager leniency, route rating-evidence gaps to calibration
+  trigger: manual
+  systems: [hibob]
+  data: [performance, employment]
+  model: {provider: internal_gateway, region: eu}
+  decision: {about_people: true, automated: false, human_review: calibration committee}
+  writes: []
+  retention_days: 365
+  tests: 30
+- name: Headcount digest for FP&A
+  owner: People Strategy & Insights
+  builder: Workforce Planner
+  purpose: Weekly plan vs actual vs pipeline per team, posted to the FP&A channel
+  trigger: schedule weekly
+  systems: [hibob, ashby, google_sheets, slack]
+  data: [employment]
+  model: {provider: none}
+  decision: {about_people: false, automated: false, human_review: null}
+  writes: [slack]
+  retention_days: 30
+  tests: 10
+- name: Salary benchmark lookup
+  owner: Total Rewards
+  builder: Rewards analyst
+  purpose: Answer managers' questions about where a salary sits in its band
+  trigger: slack command
+  systems: [hibob, slack]
+  data: [compensation, employment]
+  model: {provider: internal_gateway, region: eu}
+  decision: {about_people: false, automated: false, human_review: null}
+  writes: [slack]
+  retention_days: 30
+  audience: requesting manager only
+  tests: 15
+- name: Engagement comment themes
+  owner: People Strategy & Insights
+  builder: People Analytics
+  purpose: Group Peakon free-text comments into themes per department after each round
+  trigger: schedule after survey round
+  systems: [peakon, notion]
+  data: [engagement_free_text]
+  model: {provider: external_api, region: eu}
+  decision: {about_people: false, automated: false, human_review: null}
+  writes: [notion]
+  retention_days: 180
+  min_group_size: 3
+  tests: 9
+- name: Manager 1:1 nudger
+  owner: People Partners
+  builder: People Partner
+  purpose: Remind managers who have not logged a 1:1 in 4 weeks, with talking points from the last review
+  trigger: schedule weekly
+  systems: [hibob, slack]
+  data: [performance, employment]
+  model: {provider: internal_gateway, region: eu}
+  decision: {about_people: false, automated: true, human_review: null}
+  writes: [slack]
+  retention_days: 60
+  tests: 5
+- name: Org chart change log
+  owner: People Ops
+  builder: People Ops specialist
+  purpose: Post reporting-line changes from HiBob to a private channel for People Partners
+  trigger: webhook hibob.employee.updated
+  systems: [hibob, slack]
+  data: [employment]
+  model: {provider: none}
+  decision: {about_people: false, automated: false, human_review: null}
+  writes: [slack]
+  retention_days: 30
+  tests: 7

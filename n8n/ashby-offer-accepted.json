@@ -1,0 +1,146 @@
+{
+  "name": "Onboarding: prefill HiBob from an accepted Ashby offer",
+  "nodes": [
+    {
+      "name": "Ashby webhook: offer accepted",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ashby-offer-accepted"
+      }
+    },
+    {
+      "name": "Draft HiBob record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PIA_API}}/webhooks/ashby/offer-accepted",
+        "sendBody": true,
+        "jsonBody": "={{$json.body}}"
+      }
+    },
+    {
+      "name": "Employee, not contractor?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.skip}}",
+              "value2": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "People Ops confirms",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "operation": "sendAndWait",
+        "channel": "#people-ops",
+        "message": "=Create HiBob record for {{$json.hibob_payload.firstName}} {{$json.hibob_payload.surname}}, start {{$json.hibob_payload.work.startDate}}? Check: {{$json.needs_confirmation.join(', ')}}"
+      }
+    },
+    {
+      "name": "Create in HiBob",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.HIBOB_URL}}/v1/people",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "jsonBody": "={{$('Draft HiBob record').item.json.hibob_payload}}"
+      }
+    }
+  ],
+  "connections": {
+    "Ashby webhook: offer accepted": {
+      "main": [
+        [
+          {
+            "node": "Draft HiBob record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft HiBob record": {
+      "main": [
+        [
+          {
+            "node": "Employee, not contractor?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Employee, not contractor?": {
+      "main": [
+        [
+          {
+            "node": "People Ops confirms",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "People Ops confirms": {
+      "main": [
+        [
+          {
+            "node": "Create in HiBob",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "tags": [
+    {
+      "name": "onboarding"
+    },
+    {
+      "name": "hibob"
+    },
+    {
+      "name": "ashby"
+    }
+  ],
+  "active": false
+}

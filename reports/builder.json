@@ -1,0 +1,170 @@
+[
+ {
+  "name": "Offer letter drafter",
+  "lane": "people_tech_review",
+  "reasons": [
+   "handles candidate, compensation"
+  ],
+  "steps": [
+   "access limited to the owning team"
+  ],
+  "owner": "Talent Acquisition",
+  "builder": "Recruiter (non-engineer)"
+ },
+ {
+  "name": "Onboarding prefill",
+  "lane": "people_tech_review",
+  "reasons": [
+   "writes to a system of record (HiBob or Ashby)",
+   "handles candidate, compensation"
+  ],
+  "steps": [
+   "People Tech review of field mapping and rollback",
+   "access limited to the owning team"
+  ],
+  "owner": "People Ops",
+  "builder": "People Ops specialist"
+ },
+ {
+  "name": "Exit interview summariser",
+  "lane": "people_tech_review",
+  "reasons": [
+   "handles engagement_free_text"
+  ],
+  "steps": [
+   "access limited to the owning team"
+  ],
+  "owner": "People Partners",
+  "builder": "People Partner"
+ },
+ {
+  "name": "Sick-leave pattern alert",
+  "lane": "blocked",
+  "reasons": [
+   "special-category data (health) would reach a model (GDPR Art. 9)",
+   "decides about people with no human in the loop (GDPR Art. 22)",
+   "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+   "calls a model outside the internal gateway",
+   "only 0 test cases"
+  ],
+  "steps": [
+   "DPIA with the DPO; works council agreement",
+   "route through the internal AI gateway",
+   "at least 5 test cases with expected outputs"
+  ],
+  "owner": "People Partners",
+  "builder": "People Partner"
+ },
+ {
+  "name": "CV screening assistant",
+  "lane": "blocked",
+  "reasons": [
+   "decides about people with no human in the loop (GDPR Art. 22)",
+   "candidate data to a model outside the EU without a transfer basis",
+   "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+   "AI in hiring or performance evaluation is high-risk under the EU AI Act (Annex III)",
+   "writes to a system of record (HiBob or Ashby)",
+   "handles candidate",
+   "calls a model outside the internal gateway",
+   "only 4 test cases"
+  ],
+  "steps": [
+   "DPIA with the DPO; works council agreement",
+   "human oversight and logging per the AI Act",
+   "People Tech review of field mapping and rollback",
+   "access limited to the owning team",
+   "route through the internal AI gateway",
+   "at least 5 test cases with expected outputs"
+  ],
+  "owner": "Talent Acquisition",
+  "builder": "Recruiter (non-engineer)"
+ },
+ {
+  "name": "Interview kit generator",
+  "lane": "self_serve",
+  "reasons": [
+   "read-only or low-risk data, internal model or none"
+  ],
+  "steps": [],
+  "owner": "Talent Acquisition",
+  "builder": "Recruiter (non-engineer)"
+ },
+ {
+  "name": "Review evidence assistant",
+  "lane": "dpo_and_works_council",
+  "reasons": [
+   "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+   "AI in hiring or performance evaluation is high-risk under the EU AI Act (Annex III)",
+   "handles performance"
+  ],
+  "steps": [
+   "DPIA with the DPO; works council agreement",
+   "human oversight and logging per the AI Act",
+   "access limited to the owning team"
+  ],
+  "owner": "People Strategy & Insights",
+  "builder": "People Analytics"
+ },
+ {
+  "name": "Headcount digest for FP&A",
+  "lane": "self_serve",
+  "reasons": [
+   "read-only or low-risk data, internal model or none"
+  ],
+  "steps": [],
+  "owner": "People Strategy & Insights",
+  "builder": "Workforce Planner"
+ },
+ {
+  "name": "Salary benchmark lookup",
+  "lane": "people_tech_review",
+  "reasons": [
+   "handles compensation"
+  ],
+  "steps": [
+   "access limited to the owning team"
+  ],
+  "owner": "Total Rewards",
+  "builder": "Rewards analyst"
+ },
+ {
+  "name": "Engagement comment themes",
+  "lane": "people_tech_review",
+  "reasons": [
+   "handles engagement_free_text",
+   "calls a model outside the internal gateway",
+   "free-text results shown for groups smaller than 5 can identify people"
+  ],
+  "steps": [
+   "access limited to the owning team",
+   "route through the internal AI gateway",
+   "aggregate to groups of 5 or more"
+  ],
+  "owner": "People Strategy & Insights",
+  "builder": "People Analytics"
+ },
+ {
+  "name": "Manager 1:1 nudger",
+  "lane": "dpo_and_works_council",
+  "reasons": [
+   "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+   "handles performance"
+  ],
+  "steps": [
+   "DPIA with the DPO; works council agreement",
+   "access limited to the owning team"
+  ],
+  "owner": "People Partners",
+  "builder": "People Partner"
+ },
+ {
+  "name": "Org chart change log",
+  "lane": "self_serve",
+  "reasons": [
+   "read-only or low-risk data, internal model or none"
+  ],
+  "steps": [],
+  "owner": "People Ops",
+  "builder": "People Ops specialist"
+ }
+]
