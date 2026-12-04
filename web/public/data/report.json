@@ -1,0 +1,983 @@
+{
+ "generated_from": "reports/heldout.json",
+ "seeds": [
+  101,
+  102,
+  103
+ ],
+ "world": {
+  "people_end": 527.0,
+  "hires": 134.0,
+  "leavers": 66.33333333333333
+ },
+ "designs": [
+  "status_quo",
+  "apps_rules",
+  "apps_ai"
+ ],
+ "summary": {
+  "status_quo": {
+   "label": "Status quo (spreadsheets, payroll checks, quarterly audit)",
+   "issue_days": 3206.0,
+   "issue_eur": 151178.33333333334,
+   "defects": 75.66666666666667,
+   "open_at_year_end": 9.0,
+   "days_per_defect": 42.451553460169116,
+   "false_alarms": 0.0,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 2.0,
+     "issue_days": 58.0,
+     "caught_by_check": 2.0
+    },
+    "hire_not_in_hris": {
+     "defects": 4.666666666666667,
+     "issue_days": 117.33333333333333,
+     "caught_by_check": 4.666666666666667
+    },
+    "leaver_still_active": {
+     "defects": 4.666666666666667,
+     "issue_days": 165.0,
+     "caught_by_check": 4.333333333333333
+    },
+    "manager_not_reassigned": {
+     "defects": 19.0,
+     "issue_days": 351.6666666666667,
+     "caught_by_check": 15.333333333333334
+    },
+    "orphan_requisition": {
+     "defects": 4.333333333333333,
+     "issue_days": 198.66666666666666,
+     "caught_by_check": 4.333333333333333
+    },
+    "stale_survey_mapping": {
+     "defects": 11.0,
+     "issue_days": 347.6666666666667,
+     "caught_by_check": 11.0
+    },
+    "start_date_mismatch": {
+     "defects": 10.666666666666666,
+     "issue_days": 318.3333333333333,
+     "caught_by_check": 10.666666666666666
+    },
+    "unbudgeted_job": {
+     "defects": 17.333333333333332,
+     "issue_days": 1598.0,
+     "caught_by_check": 15.0
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.0,
+     "issue_days": 51.333333333333336,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.5903030303030302,
+   "workforce_entity_error": 3.2916666666666665,
+   "workforce_group_error": 9.333333333333334,
+   "calibration_spearman": 0.7118475244337551,
+   "promotion_precision": 0.5948324959554708,
+   "ratings_changed": 0.0,
+   "committee_cases": 0.0,
+   "reviews": 957.3333333333334,
+   "hours": 528.6222222222221
+  },
+  "apps_rules": {
+   "label": "People apps, rules only",
+   "issue_days": 453.0,
+   "issue_eur": 19475.0,
+   "defects": 75.33333333333333,
+   "open_at_year_end": 1.3333333333333333,
+   "days_per_defect": 6.2405179615705935,
+   "false_alarms": 29.0,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 2.0,
+     "issue_days": 4.333333333333333,
+     "caught_by_check": 2.0
+    },
+    "hire_not_in_hris": {
+     "defects": 4.666666666666667,
+     "issue_days": 9.666666666666666,
+     "caught_by_check": 4.666666666666667
+    },
+    "leaver_still_active": {
+     "defects": 4.333333333333333,
+     "issue_days": 24.0,
+     "caught_by_check": 4.0
+    },
+    "manager_not_reassigned": {
+     "defects": 18.666666666666668,
+     "issue_days": 98.33333333333333,
+     "caught_by_check": 15.0
+    },
+    "orphan_requisition": {
+     "defects": 4.333333333333333,
+     "issue_days": 9.0,
+     "caught_by_check": 4.333333333333333
+    },
+    "stale_survey_mapping": {
+     "defects": 11.0,
+     "issue_days": 23.0,
+     "caught_by_check": 11.0
+    },
+    "start_date_mismatch": {
+     "defects": 10.666666666666666,
+     "issue_days": 24.333333333333332,
+     "caught_by_check": 10.666666666666666
+    },
+    "unbudgeted_job": {
+     "defects": 17.666666666666668,
+     "issue_days": 209.66666666666666,
+     "caught_by_check": 15.0
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.0,
+     "issue_days": 50.666666666666664,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.4336048485322051,
+   "workforce_entity_error": 3.5624908970425566,
+   "workforce_group_error": 12.997407089516926,
+   "calibration_spearman": 0.7458757309785758,
+   "promotion_precision": 0.5985181161635507,
+   "ratings_changed": 451.6666666666667,
+   "committee_cases": 0.0,
+   "reviews": 957.3333333333334,
+   "hours": 93.74444444444445
+  },
+  "apps_ai": {
+   "label": "People apps with the AI review assistant",
+   "issue_days": 453.0,
+   "issue_eur": 19475.0,
+   "defects": 75.33333333333333,
+   "open_at_year_end": 1.3333333333333333,
+   "days_per_defect": 6.2405179615705935,
+   "false_alarms": 29.0,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 2.0,
+     "issue_days": 4.333333333333333,
+     "caught_by_check": 2.0
+    },
+    "hire_not_in_hris": {
+     "defects": 4.666666666666667,
+     "issue_days": 9.666666666666666,
+     "caught_by_check": 4.666666666666667
+    },
+    "leaver_still_active": {
+     "defects": 4.333333333333333,
+     "issue_days": 24.0,
+     "caught_by_check": 4.0
+    },
+    "manager_not_reassigned": {
+     "defects": 18.666666666666668,
+     "issue_days": 98.33333333333333,
+     "caught_by_check": 15.0
+    },
+    "orphan_requisition": {
+     "defects": 4.333333333333333,
+     "issue_days": 9.0,
+     "caught_by_check": 4.333333333333333
+    },
+    "stale_survey_mapping": {
+     "defects": 11.0,
+     "issue_days": 23.0,
+     "caught_by_check": 11.0
+    },
+    "start_date_mismatch": {
+     "defects": 10.666666666666666,
+     "issue_days": 24.333333333333332,
+     "caught_by_check": 10.666666666666666
+    },
+    "unbudgeted_job": {
+     "defects": 17.666666666666668,
+     "issue_days": 209.66666666666666,
+     "caught_by_check": 15.0
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.0,
+     "issue_days": 50.666666666666664,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.4336048485322051,
+   "workforce_entity_error": 3.5624908970425566,
+   "workforce_group_error": 12.997407089516926,
+   "calibration_spearman": 0.8209216783544512,
+   "promotion_precision": 0.6618007677562169,
+   "ratings_changed": 303.6666666666667,
+   "committee_cases": 130.33333333333334,
+   "reviews": 957.3333333333334,
+   "hours": 119.81111111111112
+  }
+ },
+ "checks": {
+  "precision": 0.7765993265993266,
+  "recall": 0.9326083112290009,
+  "flags": 129.33333333333334,
+  "false_flags": 29.0,
+  "benign_flagged": 13.333333333333334
+ },
+ "reader_accuracy": 0.7401337855632729,
+ "org": {
+  "before": {
+   "people": 535.0,
+   "managers": 86.66666666666667,
+   "span_median": 5.166666666666667,
+   "span_mean": 5.745042819499342,
+   "managers_with_1_or_2": 25.666666666666668,
+   "managers_over_10": 8.666666666666666,
+   "layers_max": 4.0,
+   "layers_median": 3.6666666666666665,
+   "top_level_roots": 38.0
+  },
+  "after": {
+   "people": 535.0,
+   "managers": 64.33333333333333,
+   "span_median": 6.666666666666667,
+   "span_mean": 7.925656064365742,
+   "managers_with_1_or_2": 5.666666666666667,
+   "managers_over_10": 10.333333333333334,
+   "layers_max": 5.0,
+   "layers_median": 4.0,
+   "top_level_roots": 25.333333333333332
+  }
+ },
+ "builder": [
+  {
+   "name": "Offer letter drafter",
+   "lane": "people_tech_review",
+   "reasons": [
+    "handles candidate, compensation"
+   ],
+   "steps": [
+    "access limited to the owning team"
+   ],
+   "owner": "Talent Acquisition",
+   "builder": "Recruiter (non-engineer)"
+  },
+  {
+   "name": "Onboarding prefill",
+   "lane": "people_tech_review",
+   "reasons": [
+    "writes to a system of record (HiBob or Ashby)",
+    "handles candidate, compensation"
+   ],
+   "steps": [
+    "People Tech review of field mapping and rollback",
+    "access limited to the owning team"
+   ],
+   "owner": "People Ops",
+   "builder": "People Ops specialist"
+  },
+  {
+   "name": "Exit interview summariser",
+   "lane": "people_tech_review",
+   "reasons": [
+    "handles engagement_free_text"
+   ],
+   "steps": [
+    "access limited to the owning team"
+   ],
+   "owner": "People Partners",
+   "builder": "People Partner"
+  },
+  {
+   "name": "Sick-leave pattern alert",
+   "lane": "blocked",
+   "reasons": [
+    "special-category data (health) would reach a model (GDPR Art. 9)",
+    "decides about people with no human in the loop (GDPR Art. 22)",
+    "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+    "calls a model outside the internal gateway",
+    "only 0 test cases"
+   ],
+   "steps": [
+    "DPIA with the DPO; works council agreement",
+    "route through the internal AI gateway",
+    "at least 5 test cases with expected outputs"
+   ],
+   "owner": "People Partners",
+   "builder": "People Partner"
+  },
+  {
+   "name": "CV screening assistant",
+   "lane": "blocked",
+   "reasons": [
+    "decides about people with no human in the loop (GDPR Art. 22)",
+    "candidate data to a model outside the EU without a transfer basis",
+    "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+    "AI in hiring or performance evaluation is high-risk under the EU AI Act (Annex III)",
+    "writes to a system of record (HiBob or Ashby)",
+    "handles candidate",
+    "calls a model outside the internal gateway",
+    "only 4 test cases"
+   ],
+   "steps": [
+    "DPIA with the DPO; works council agreement",
+    "human oversight and logging per the AI Act",
+    "People Tech review of field mapping and rollback",
+    "access limited to the owning team",
+    "route through the internal AI gateway",
+    "at least 5 test cases with expected outputs"
+   ],
+   "owner": "Talent Acquisition",
+   "builder": "Recruiter (non-engineer)"
+  },
+  {
+   "name": "Interview kit generator",
+   "lane": "self_serve",
+   "reasons": [
+    "read-only or low-risk data, internal model or none"
+   ],
+   "steps": [],
+   "owner": "Talent Acquisition",
+   "builder": "Recruiter (non-engineer)"
+  },
+  {
+   "name": "Review evidence assistant",
+   "lane": "dpo_and_works_council",
+   "reasons": [
+    "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+    "AI in hiring or performance evaluation is high-risk under the EU AI Act (Annex III)",
+    "handles performance"
+   ],
+   "steps": [
+    "DPIA with the DPO; works council agreement",
+    "human oversight and logging per the AI Act",
+    "access limited to the owning team"
+   ],
+   "owner": "People Strategy & Insights",
+   "builder": "People Analytics"
+  },
+  {
+   "name": "Headcount digest for FP&A",
+   "lane": "self_serve",
+   "reasons": [
+    "read-only or low-risk data, internal model or none"
+   ],
+   "steps": [],
+   "owner": "People Strategy & Insights",
+   "builder": "Workforce Planner"
+  },
+  {
+   "name": "Salary benchmark lookup",
+   "lane": "people_tech_review",
+   "reasons": [
+    "handles compensation"
+   ],
+   "steps": [
+    "access limited to the owning team"
+   ],
+   "owner": "Total Rewards",
+   "builder": "Rewards analyst"
+  },
+  {
+   "name": "Engagement comment themes",
+   "lane": "people_tech_review",
+   "reasons": [
+    "handles engagement_free_text",
+    "calls a model outside the internal gateway",
+    "free-text results shown for groups smaller than 5 can identify people"
+   ],
+   "steps": [
+    "access limited to the owning team",
+    "route through the internal AI gateway",
+    "aggregate to groups of 5 or more"
+   ],
+   "owner": "People Strategy & Insights",
+   "builder": "People Analytics"
+  },
+  {
+   "name": "Manager 1:1 nudger",
+   "lane": "dpo_and_works_council",
+   "reasons": [
+    "evaluates or monitors employees: works council agreement (BetrVG \u00a787(1) no. 6) and a DPIA",
+    "handles performance"
+   ],
+   "steps": [
+    "DPIA with the DPO; works council agreement",
+    "access limited to the owning team"
+   ],
+   "owner": "People Partners",
+   "builder": "People Partner"
+  },
+  {
+   "name": "Org chart change log",
+   "lane": "self_serve",
+   "reasons": [
+    "read-only or low-risk data, internal model or none"
+   ],
+   "steps": [],
+   "owner": "People Ops",
+   "builder": "People Ops specialist"
+  }
+ ],
+ "roadmap": [
+  {
+   "id": "integrity_sync",
+   "name": "Nightly sync and integrity inbox (HiBob, Ashby, Peakon, FP&A)",
+   "value_eur_per_year": 141383,
+   "reach": 520,
+   "impact": 3,
+   "confidence": 0.8,
+   "effort_weeks": 6,
+   "rice": 208.0,
+   "build_3y_eur": 45000,
+   "buy_3y_eur": 108000,
+   "buy_category": "HR data integration platform",
+   "choice": "build",
+   "value_3y_eur": 424150,
+   "pays_back": true
+  },
+  {
+   "id": "review_assistant",
+   "name": "AI review-evidence assistant for calibration",
+   "value_eur_per_year": 2077,
+   "reach": 250,
+   "impact": 0.5,
+   "confidence": 0.6,
+   "effort_weeks": 4,
+   "rice": 18.8,
+   "build_3y_eur": 36000,
+   "buy_3y_eur": 78000,
+   "buy_category": "performance suite calibration add-on",
+   "choice": "build",
+   "value_3y_eur": 6230,
+   "pays_back": false
+  },
+  {
+   "id": "onboarding_prefill",
+   "name": "Onboarding prefill from accepted offers",
+   "value_eur_per_year": 5396,
+   "reach": 40,
+   "impact": 0.5,
+   "confidence": 0.9,
+   "effort_weeks": 2,
+   "rice": 9.0,
+   "build_3y_eur": 13500,
+   "buy_3y_eur": 6000,
+   "buy_category": "native ATS-to-HRIS integration (often included in the ATS plan)",
+   "choice": "buy",
+   "value_3y_eur": 16188,
+   "pays_back": true
+  },
+  {
+   "id": "workforce_plan",
+   "name": "Workforce plan with funnel forecast, reconciled with FP&A",
+   "value_eur_per_year": 4620,
+   "reach": 60,
+   "impact": 0.5,
+   "confidence": 0.7,
+   "effort_weeks": 5,
+   "rice": 4.2,
+   "build_3y_eur": 36000,
+   "buy_3y_eur": 129000,
+   "buy_category": "workforce planning SaaS",
+   "choice": "build",
+   "value_3y_eur": 13860,
+   "pays_back": false
+  },
+  {
+   "id": "builder_kit",
+   "name": "Builder kit (manifest checks and n8n skeletons for People builders)",
+   "value_eur_per_year": 0,
+   "reach": 30,
+   "impact": 0.25,
+   "confidence": 0.6,
+   "effort_weeks": 3,
+   "rice": 1.5,
+   "build_3y_eur": 21000,
+   "buy_3y_eur": null,
+   "buy_category": "none fits: the rules are company-specific",
+   "choice": "build",
+   "value_3y_eur": 0,
+   "pays_back": false
+  },
+  {
+   "id": "org_design",
+   "name": "Org design what-ifs for post-acquisition integration",
+   "value_eur_per_year": 0,
+   "reach": 15,
+   "impact": 0.25,
+   "confidence": 0.5,
+   "effort_weeks": 3,
+   "rice": 0.6,
+   "build_3y_eur": 19500,
+   "buy_3y_eur": 87000,
+   "buy_category": "org design SaaS",
+   "choice": "build",
+   "value_3y_eur": 0,
+   "pays_back": false
+  }
+ ],
+ "contract": [
+  {
+   "id": "issue_days_cut",
+   "owner": "People Ops",
+   "claim": "People apps cut days that people data is wrong by at least 70% against the status quo",
+   "value": 0.1412975670617592,
+   "against": 0.3,
+   "passed": true
+  },
+  {
+   "id": "checks_recall",
+   "owner": "People Analytics",
+   "claim": "The eight checks catch at least 85% of the errors they are built for",
+   "value": 0.9326083112290009,
+   "against": 0.85,
+   "passed": true
+  },
+  {
+   "id": "checks_precision",
+   "owner": "People Ops",
+   "claim": "At least 60% of flags are real errors, so the inbox stays worth reading",
+   "value": 0.7765993265993266,
+   "against": 0.6,
+   "passed": true
+  },
+  {
+   "id": "forecast_beats_plan",
+   "owner": "Workforce Planning",
+   "claim": "The funnel forecast misses quarter-end headcount per team by less than the FP&A plan does",
+   "value": 0.4336048485322051,
+   "against": 0.5903030303030302,
+   "passed": true
+  },
+  {
+   "id": "evidence_beats_zscore",
+   "owner": "People Partners",
+   "claim": "Calibrating on review evidence agrees with true performance better than rescaling ratings",
+   "value": 0.8209216783544512,
+   "against": 0.7458757309785758,
+   "passed": true
+  },
+  {
+   "id": "evidence_beats_raw",
+   "owner": "People Partners",
+   "claim": "Calibrating on review evidence agrees with true performance better than raw ratings",
+   "value": 0.8209216783544512,
+   "against": 0.7118475244337551,
+   "passed": true
+  },
+  {
+   "id": "promotion_precision",
+   "owner": "People Partners",
+   "claim": "More of the people put forward for promotion are truly in the top fifth",
+   "value": 0.6618007677562169,
+   "against": 0.5948324959554708,
+   "passed": true
+  },
+  {
+   "id": "hours_cut",
+   "owner": "Director People Strategy & Insights",
+   "claim": "People Ops and FP&A spend less than 40% of today's hours on reconciling, re-keying and reporting",
+   "value": 0.22664788969228186,
+   "against": 0.4,
+   "passed": true
+  },
+  {
+   "id": "committee_load",
+   "owner": "People Partners",
+   "claim": "The committee sees fewer than one review in five, so it can actually read the reasons",
+   "value": 0.13614206128133705,
+   "against": 0.2,
+   "passed": true
+  }
+ ],
+ "quarters": {
+  "status_quo": [
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.5466666666666666,
+     "entity_abs_error": 1.25,
+     "group_error": 1.0,
+     "group_truth": 467
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.5466666666666666,
+     "entity_abs_error": 2.75,
+     "group_error": 9.0,
+     "group_truth": 474
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.6,
+     "entity_abs_error": 1.75,
+     "group_error": -1.0,
+     "group_truth": 502
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.6533333333333333,
+     "entity_abs_error": 3.25,
+     "group_error": 13.0,
+     "group_truth": 521
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.5454545454545454,
+     "entity_abs_error": 4.5,
+     "group_error": 18.0,
+     "group_truth": 492
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.5974025974025974,
+     "entity_abs_error": 2.5,
+     "group_error": 8.0,
+     "group_truth": 511
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.6493506493506493,
+     "entity_abs_error": 6.0,
+     "group_error": 18.0,
+     "group_truth": 530
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5714285714285714,
+     "entity_abs_error": 5.0,
+     "group_error": 10.0,
+     "group_truth": 553
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.4533333333333333,
+     "entity_abs_error": 1.0,
+     "group_error": 2.0,
+     "group_truth": 469
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.6666666666666666,
+     "entity_abs_error": 5.5,
+     "group_error": 14.0,
+     "group_truth": 475
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.6133333333333333,
+     "entity_abs_error": 3.5,
+     "group_error": 8.0,
+     "group_truth": 489
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.64,
+     "entity_abs_error": 2.5,
+     "group_error": 10.0,
+     "group_truth": 507
+    }
+   ]
+  ],
+  "apps_ai": [
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.391406371352908,
+     "entity_abs_error": 3.867154642582099,
+     "group_error": -15.468618570328374,
+     "group_truth": 467
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.4986414647218038,
+     "entity_abs_error": 4.304422767369557,
+     "group_error": -14.94101719256264,
+     "group_truth": 474
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.4456829997734461,
+     "entity_abs_error": 4.773919008603119,
+     "group_error": -19.057164121880135,
+     "group_truth": 502
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5139178831475164,
+     "entity_abs_error": 7.081913062566683,
+     "group_error": -20.310092557337043,
+     "group_truth": 521
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.3960467731693625,
+     "entity_abs_error": 4.1356893229890535,
+     "group_error": -16.542757291956207,
+     "group_truth": 492
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.43499882398260337,
+     "entity_abs_error": 2.8991789012967715,
+     "group_error": -11.596715605187114,
+     "group_truth": 511
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.40946891241969857,
+     "entity_abs_error": 3.0423742216956153,
+     "group_error": -12.16949688678244,
+     "group_truth": 530
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.3896462943579987,
+     "entity_abs_error": 3.1577259914058633,
+     "group_error": -12.630903965623475,
+     "group_truth": 553
+    }
+   ],
+   [
+    {
+     "quarter": "2026-01-01",
+     "team_mae": 0.2944585369640783,
+     "entity_abs_error": 1.943682726459409,
+     "group_error": -7.774730905837657,
+     "group_truth": 469
+    },
+    {
+     "quarter": "2026-04-01",
+     "team_mae": 0.46075004429287864,
+     "entity_abs_error": 0.8351383713272114,
+     "group_error": -3.285139257003493,
+     "group_truth": 475
+    },
+    {
+     "quarter": "2026-07-01",
+     "team_mae": 0.4626446000025004,
+     "entity_abs_error": 3.099519205526862,
+     "group_error": -7.7555585489507735,
+     "group_truth": 489
+    },
+    {
+     "quarter": "2026-10-01",
+     "team_mae": 0.5055954782016661,
+     "entity_abs_error": 3.6091725426884373,
+     "group_error": -14.436690170753764,
+     "group_truth": 507
+    }
+   ]
+  ]
+ },
+ "kinds": {
+  "hire_not_in_hris": "Hire with no HiBob record after the start date",
+  "start_date_mismatch": "HiBob start date differs from the signed offer",
+  "leaver_still_active": "Leaver still active after the last day",
+  "manager_not_reassigned": "Reports still point to a manager who left",
+  "duplicate_after_transfer": "Two active records after a cross-entity transfer",
+  "orphan_requisition": "Approved requisition, no job opened",
+  "unbudgeted_job": "Job open without an approved requisition",
+  "stale_survey_mapping": "Survey segment still uses a pre-reorg team name",
+  "wrong_manager_assigned": "Wrong (but active) manager on a new hire"
+ },
+ "dev_summary": {
+  "status_quo": {
+   "label": "Status quo (spreadsheets, payroll checks, quarterly audit)",
+   "issue_days": 3333.4,
+   "issue_eur": 149290.0,
+   "defects": 72.0,
+   "open_at_year_end": 9.2,
+   "days_per_defect": 46.362500883008885,
+   "false_alarms": 0.0,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 1.6,
+     "issue_days": 78.6,
+     "caught_by_check": 1.6
+    },
+    "hire_not_in_hris": {
+     "defects": 3.8,
+     "issue_days": 133.6,
+     "caught_by_check": 3.8
+    },
+    "leaver_still_active": {
+     "defects": 3.6,
+     "issue_days": 116.4,
+     "caught_by_check": 3.0
+    },
+    "manager_not_reassigned": {
+     "defects": 15.4,
+     "issue_days": 334.8,
+     "caught_by_check": 14.4
+    },
+    "orphan_requisition": {
+     "defects": 5.2,
+     "issue_days": 231.8,
+     "caught_by_check": 5.2
+    },
+    "stale_survey_mapping": {
+     "defects": 11.2,
+     "issue_days": 403.6,
+     "caught_by_check": 11.2
+    },
+    "start_date_mismatch": {
+     "defects": 11.4,
+     "issue_days": 337.4,
+     "caught_by_check": 11.4
+    },
+    "unbudgeted_job": {
+     "defects": 17.6,
+     "issue_days": 1641.6,
+     "caught_by_check": 14.4
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.2,
+     "issue_days": 55.6,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.5511013881627917,
+   "workforce_entity_error": 3.625,
+   "workforce_group_error": 11.6,
+   "calibration_spearman": 0.722458531908947,
+   "promotion_precision": 0.5876195553027042,
+   "ratings_changed": 0.0,
+   "committee_cases": 0.0,
+   "reviews": 941.8,
+   "hours": 521.58
+  },
+  "apps_rules": {
+   "label": "People apps, rules only",
+   "issue_days": 389.8,
+   "issue_eur": 18144.0,
+   "defects": 72.2,
+   "open_at_year_end": 0.4,
+   "days_per_defect": 5.650690789387811,
+   "false_alarms": 25.8,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 1.6,
+     "issue_days": 2.4,
+     "caught_by_check": 1.6
+    },
+    "hire_not_in_hris": {
+     "defects": 4.0,
+     "issue_days": 11.8,
+     "caught_by_check": 4.0
+    },
+    "leaver_still_active": {
+     "defects": 3.4,
+     "issue_days": 25.6,
+     "caught_by_check": 2.8
+    },
+    "manager_not_reassigned": {
+     "defects": 15.4,
+     "issue_days": 41.8,
+     "caught_by_check": 14.4
+    },
+    "orphan_requisition": {
+     "defects": 5.2,
+     "issue_days": 10.8,
+     "caught_by_check": 5.2
+    },
+    "stale_survey_mapping": {
+     "defects": 11.2,
+     "issue_days": 28.2,
+     "caught_by_check": 11.2
+    },
+    "start_date_mismatch": {
+     "defects": 10.8,
+     "issue_days": 20.6,
+     "caught_by_check": 10.8
+    },
+    "unbudgeted_job": {
+     "defects": 18.4,
+     "issue_days": 192.4,
+     "caught_by_check": 14.4
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.2,
+     "issue_days": 56.2,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.3961003922822017,
+   "workforce_entity_error": 2.7253029343622486,
+   "workforce_group_error": 10.085569735425873,
+   "calibration_spearman": 0.7427967800899525,
+   "promotion_precision": 0.5961885369337386,
+   "ratings_changed": 442.4,
+   "committee_cases": 0.0,
+   "reviews": 941.8,
+   "hours": 91.56666666666666
+  },
+  "apps_ai": {
+   "label": "People apps with the AI review assistant",
+   "issue_days": 389.8,
+   "issue_eur": 18144.0,
+   "defects": 72.2,
+   "open_at_year_end": 0.4,
+   "days_per_defect": 5.650690789387811,
+   "false_alarms": 25.8,
+   "by_kind": {
+    "duplicate_after_transfer": {
+     "defects": 1.6,
+     "issue_days": 2.4,
+     "caught_by_check": 1.6
+    },
+    "hire_not_in_hris": {
+     "defects": 4.0,
+     "issue_days": 11.8,
+     "caught_by_check": 4.0
+    },
+    "leaver_still_active": {
+     "defects": 3.4,
+     "issue_days": 25.6,
+     "caught_by_check": 2.8
+    },
+    "manager_not_reassigned": {
+     "defects": 15.4,
+     "issue_days": 41.8,
+     "caught_by_check": 14.4
+    },
+    "orphan_requisition": {
+     "defects": 5.2,
+     "issue_days": 10.8,
+     "caught_by_check": 5.2
+    },
+    "stale_survey_mapping": {
+     "defects": 11.2,
+     "issue_days": 28.2,
+     "caught_by_check": 11.2
+    },
+    "start_date_mismatch": {
+     "defects": 10.8,
+     "issue_days": 20.6,
+     "caught_by_check": 10.8
+    },
+    "unbudgeted_job": {
+     "defects": 18.4,
+     "issue_days": 192.4,
+     "caught_by_check": 14.4
+    },
+    "wrong_manager_assigned": {
+     "defects": 2.2,
+     "issue_days": 56.2,
+     "caught_by_check": 0.0
+    }
+   },
+   "workforce_team_mae": 0.3961003922822017,
+   "workforce_entity_error": 2.7253029343622486,
+   "workforce_group_error": 10.085569735425873,
+   "calibration_spearman": 0.8262387014317619,
+   "promotion_precision": 0.6871261683581812,
+   "ratings_changed": 297.8,
+   "committee_cases": 126.0,
+   "reviews": 941.8,
+   "hours": 116.76666666666668
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "locked_at": "2026-12-04T19:09:48+00:00",
+  "report": "005cd2006248241f144bdd9b2c36317d11c30da6a9bafa2fe8ae503eda0a49df",
+  "decision_files": {
+    "config/world.yml": "f6d1a622e3b8cc1ea87d61298fd7686c003fd873c53c3b454463f36c57c76d5d",
+    "config/apps.yml": "792f90b8c8ebc4a571b34983b624f81ad44ddc8bf486af200a46896301bc477d",
+    "config/evals.yml": "beafd0b69e2454d3ebdb250dadcdf7a43828cc09c389eca1af768e19b662ba15",
+    "src/pia/world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pia/world/company.py": "59b1da9da77b1ad0b9e3d93c60894102c92c1ecb24cbae9b6f99716f7fbbc8fc",
+    "src/pia/systems/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pia/systems/views.py": "e7dd06588a3dab62214ac19d75088df556bd5238e4317fc72088e069669b4663",
+    "src/pia/connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pia/connectors/client.py": "1a5b4a5921d8f4a27a626c6de24af7acae557806b7c63a20217bce491929e10a",
+    "src/pia/connectors/normalise.py": "2f80528361a1824b37e9d5a447c152dc3088477a71bcf66977be1e879a1c2620",
+    "src/pia/apps/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pia/apps/builder.py": "22fa99f27b409a78b1b190efff23230088994bf6f0b905efbeef35cd708f34b8",
+    "src/pia/apps/calibration.py": "adbd0d67427f6af880d864fb3d8c6f54b8ed01cb496c29f7a52271b956e69fba",
+    "src/pia/apps/integrity.py": "8748f62efc4bb83e371b9645f27230928cf4219f1675c3f4895b12df44023367",
+    "src/pia/apps/onboarding.py": "84d3c0b7bcbc6aff8b669264e8ad648cac03746e084157073e62c61003456605",
+    "src/pia/apps/orgdesign.py": "42dbb4319a7305a4f9e9a085f1348ab2052abc95e2a9ce0cc569759b81235bcd",
+    "src/pia/apps/roadmap.py": "c2f5100e24f409370b40e301e323689792d622b321e5431cb2827e9e71861463",
+    "src/pia/apps/workforce.py": "e09ccee0d4760b39bccc67b87d15227215ff6579cabc146a03c85d33f67009d7",
+    "src/pia/lab/sim.py": "b3ca7c16436fa926f0757560977f50ac82a65321ad1aa4d3ecbeba7e6026f420",
+    "src/pia/lab/study.py": "e4a9bf86a0402f39b99a1281cdf330781f85b51531ccee944100987491c16326"
+  }
+}

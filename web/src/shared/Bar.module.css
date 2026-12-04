@@ -1,0 +1,5 @@
+.track { height: 10px; width: 100%; }
+.fill { height: 100%; border-radius: 0 var(--radius-s) var(--radius-s) 0; transform-origin: left center; }
+.before { background: var(--before); }
+.after { background: var(--pine); }
+.ai { background: var(--saffron); }

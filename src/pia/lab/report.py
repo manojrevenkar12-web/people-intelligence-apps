@@ -123,6 +123,8 @@ def write() -> None:
         f"| People Ops and FP&A time on this work | **{n(sq['hours'])} → {n(ai['hours'])} hours** a year |",
         f"| Nightly checks | catch {pct(h['checks']['recall'])} of the errors they cover; {pct(h['checks']['precision'])} of what they flag is a real error |",
         f"| Quarter-end headcount per team | off by {n(sq['workforce_team_mae'], 2)} → {n(ai['workforce_team_mae'], 2)} heads |",
+        f"| Whole-group headcount at quarter end | off by {n(sq['workforce_group_error'], 1)} heads with the plan, {n(ai['workforce_group_error'], 1)} with the funnel: "
+        "the plan's team misses partly cancel, so the funnel wins per team but not on the group total |",
         f"| Ratings vs true performance | {n(sq['calibration_spearman'], 3)} raw, {n(ru['calibration_spearman'], 3)} per-manager rescaling, **{n(ai['calibration_spearman'], 3)}** with the evidence assistant |",
         f"| Promotion-ready list that is right | {pct(sq['promotion_precision'])} → {pct(ai['promotion_precision'])} |",
         f"| Builder kit | {len(b or [])} requested workflows sorted into lanes; {sum(1 for x in (b or []) if x['lane'] == 'blocked')} blocked with the legal reason |",

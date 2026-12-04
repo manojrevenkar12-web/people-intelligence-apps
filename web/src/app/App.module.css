@@ -1,0 +1,22 @@
+.page { max-width: 1240px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); display: flex; flex-direction: column; gap: var(--space-6); }
+.header { display: flex; flex-direction: column; gap: var(--space-2); }
+.header h1 { font-size: var(--step-3); letter-spacing: -0.01em; }
+.header p { color: var(--ink-2); max-width: 70ch; }
+.main { display: flex; flex-direction: column; gap: var(--space-6); }
+.top { display: grid; grid-template-columns: minmax(280px, 1fr) 2fr; gap: var(--space-6); background: var(--panel); padding: var(--space-6); border-radius: var(--radius-m); }
+.apps { display: flex; flex-direction: column; gap: var(--space-5); }
+.tabs { display: flex; gap: var(--space-5); border-bottom: 1px solid var(--rule); overflow-x: auto; }
+.tab { position: relative; background: none; border: 0; padding: var(--space-3) 0; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: color var(--dur-quick) var(--ease-out); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 500; }
+.underline { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--pine); }
+.message { background: var(--panel); padding: var(--space-6); border-radius: var(--radius-m); display: flex; flex-direction: column; gap: var(--space-3); max-width: 68ch; }
+.message h2 { font-size: var(--step-1); }
+.message code { background: var(--paper); padding: 1px 4px; border-radius: var(--radius-s); }
+.button { align-self: flex-start; background: var(--ink); color: var(--panel); border: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-s); cursor: pointer; }
+.skeleton { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); background: var(--panel); padding: var(--space-6); border-radius: var(--radius-m); }
+.skLeft, .skRight { display: flex; flex-direction: column; gap: var(--space-4); }
+.skeleton span { display: block; height: 18px; background: var(--paper); border-radius: var(--radius-s); animation: pulse 1.4s ease-in-out infinite; }
+.skRight span { height: 22px; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+@media (max-width: 900px) { .top, .skeleton { grid-template-columns: 1fr; padding: var(--space-5); } }
